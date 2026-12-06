@@ -20,22 +20,25 @@ jobs:
           NDK_PATH=$PWD/android-ndk-r25c
           CLANG=$NDK_PATH/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android21-clang++
           
-          # Заходим в папку, куда ты загрузил файлы
           cd jni/src
           
-          # Компилируем
+          # Собираем main.cpp, системные классы, движок ImGui и его бэкенды
           $CLANG -shared -fPIC -static-libstdc++ \
             main.cpp \
-            imgui.cpp \
-            imgui_draw.cpp \
-            imgui_tables.cpp \
-            imgui_widgets.cpp \
-            imgui_impl_android.cpp \
-            imgui_impl_opengl3.cpp \
-            -I. \
+            $(find Android_Graphics -name "*.cpp") \
+            $(find Android_draw -name "*.cpp") \
+            $(find Android_my_imgui -name "*.cpp") \
+            $(find Android_touch -name "*.cpp") \
+            $(find My_Utils -name "*.cpp") \
+            ImGui/imgui.cpp \
+            ImGui/imgui_draw.cpp \
+            ImGui/imgui_tables.cpp \
+            ImGui/imgui_widgets.cpp \
+            ImGui/backends/imgui_impl_android.cpp \
+            ImGui/backends/imgui_impl_opengl3.cpp \
+            -I. -IImGui -IImGui/backends -IAndroid_Graphics -IAndroid_draw -IAndroid_my_imgui -IAndroid_touch -IMy_Utils \
             -landroid -llog -lEGL -lGLESv3 -o vibecoded_loader
           
-          # Возвращаем готовый бинарник в корень, чтобы GitHub его забрал
           mv vibecoded_loader ../../vibecoded_loader
 
       - name: Upload Artifact
