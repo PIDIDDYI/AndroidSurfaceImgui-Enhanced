@@ -35,9 +35,12 @@ void ApplyLiquidGlassStyle() {
     colors[ImGuiCol_FrameBgHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.12f);
     colors[ImGuiCol_FrameBgActive]  = ImVec4(1.00f, 1.00f, 1.00f, 0.18f);
     colors[ImGuiCol_Tab]            = ImVec4(1.00f, 1.00f, 1.00f, 0.06f);
+    
+    // НОВЫЕ НАЗВАНИЯ (исправлено под новую версию ImGui)
     colors[ImGuiCol_TabHovered]     = ImVec4(0.60f, 0.80f, 1.00f, 0.25f);
-    colors[ImGuiCol_TabActive]      = ImVec4(0.60f, 0.80f, 1.00f, 0.35f);
-    colors[ImGuiCol_TabUnfocused]   = ImVec4(1.00f, 1.00f, 1.00f, 0.04f);
+    colors[ImGuiCol_TabSelected]    = ImVec4(0.60f, 0.80f, 1.00f, 0.35f);
+    colors[ImGuiCol_TabDimmed]      = ImVec4(1.00f, 1.00f, 1.00f, 0.04f);
+    
     colors[ImGuiCol_Text]           = ImVec4(0.95f, 0.95f, 1.00f, 1.00f);
     colors[ImGuiCol_TextDisabled]   = ImVec4(0.60f, 0.60f, 0.70f, 0.80f);
 }
