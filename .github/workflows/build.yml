@@ -1,4 +1,4 @@
-name: Build VibeCoded Overlay
+name: Build VibeCoded Full
 
 on:
   push:
@@ -10,23 +10,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up NDK
-        uses: nttld/setup-ndk@v1
-        with:
-          ndk-version: r25c
-
-      - name: Compile Executable
+      - name: Download NDK
         run: |
-          # ВНИМАНИЕ: здесь мы скачиваем нужные файлы ImGui и твой код
-          # Но для теста мы просто скомпилируем простой нативный бинарник
-          echo '#include <stdio.h>' > main.cpp
-          echo 'int main() { printf("VibeCoded Overlay Loaded!\n"); return 0; }' >> main.cpp
+          wget -q https://dl.google.com/android/repository/android-ndk-r25c-linux.zip
+          unzip -q android-ndk-r25c-linux.zip
+
+      - name: Compile Full Project
+        run: |
+          NDK_PATH=$PWD/android-ndk-r25c
+          CLANG=$NDK_PATH/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android21-clang++
           
-          # Компиляция под Android
-          $ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android21-clang++ main.cpp -o vibecoded_loader -static-libstdc++
+          # Собираем всё вместе
+          $CLANG -shared -fPIC -static-libstdc++ \
+            main.cpp \
+            imgui.cpp \
+            imgui_draw.cpp \
+            imgui_tables.cpp \
+            imgui_widgets.cpp \
+            imgui_impl_android.cpp \
+            imgui_impl_opengl3.cpp \
+            -I. \
+            -landroid -llog -lEGL -lGLESv3 -o vibecoded_loader
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: vibecoded-binary
+          name: vibecoded-full
           path: vibecoded_loader
