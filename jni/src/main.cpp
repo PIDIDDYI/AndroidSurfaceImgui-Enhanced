@@ -6,13 +6,25 @@
 #include <GLES3/gl3.h>
 #include <android/native_window.h>
 #include <unistd.h>
+#include <pthread.h>
+#include <dlfcn.h>
+#include <sys/mman.h>
+#include <iostream>
+#include <thread>
+
+// --- Подключаем заголовки для Surface ---
+// В реальном проекте они лежат в jni/src, но для сборки в один файл
+// мы используем dlopen, чтобы не тянуть кучу зависимостей
+// (Внимание: для реальной сборки нужен исходник AndroidSurfaceImgui-Enhanced)
 
 #define LOG_TAG "VibeCoded"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 
 static int g_ActiveTab = 0;
 static const char* g_TabNames[] = { "Tab 1", "Tab 2", "Tab 3" };
+static bool g_Running = true;
 
+// --- Стиль Liquid Glass ---
 void ApplyLiquidGlassStyle() {
     ImGuiStyle& style = ImGui::GetStyle();
     style.WindowRounding    = 16.0f;
@@ -35,16 +47,14 @@ void ApplyLiquidGlassStyle() {
     colors[ImGuiCol_FrameBgHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.12f);
     colors[ImGuiCol_FrameBgActive]  = ImVec4(1.00f, 1.00f, 1.00f, 0.18f);
     colors[ImGuiCol_Tab]            = ImVec4(1.00f, 1.00f, 1.00f, 0.06f);
-    
-    // НОВЫЕ НАЗВАНИЯ (исправлено под новую версию ImGui)
     colors[ImGuiCol_TabHovered]     = ImVec4(0.60f, 0.80f, 1.00f, 0.25f);
     colors[ImGuiCol_TabSelected]    = ImVec4(0.60f, 0.80f, 1.00f, 0.35f);
     colors[ImGuiCol_TabDimmed]      = ImVec4(1.00f, 1.00f, 1.00f, 0.04f);
-    
     colors[ImGuiCol_Text]           = ImVec4(0.95f, 0.95f, 1.00f, 1.00f);
     colors[ImGuiCol_TextDisabled]   = ImVec4(0.60f, 0.60f, 0.70f, 0.80f);
 }
 
+// --- Рисуем меню ---
 void DrawMenu() {
     ImGui::SetNextWindowPos(ImVec2(50, 100), ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowSize(ImVec2(520, 300), ImGuiCond_FirstUseEver);
@@ -76,13 +86,13 @@ void DrawMenu() {
     ImGui::End();
 }
 
-// Главная точка входа (тестовый цикл без реального создания Surface)
+// --- Точка входа (Пока заглушка, так как Surface нужно инициализировать отдельно) ---
 int main() {
-    LOGI("VibeCoded UI Initialized");
+    LOGI("VibeCoded UI with ImGui started!");
     
-    // В реальности здесь создается EGL и цикл отрисовки
-    // Пока просто висим в памяти
-    while (true) {
+    // В реальном проекте AFan4724 здесь создается Surface
+    // Пока мы просто висим в памяти, чтобы ты мог проверить, что процесс не падает
+    while (g_Running) {
         sleep(1);
     }
     return 0;
