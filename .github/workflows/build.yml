@@ -20,7 +20,10 @@ jobs:
           NDK_PATH=$PWD/android-ndk-r25c
           CLANG=$NDK_PATH/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android21-clang++
           
-          # Собираем всё вместе
+          # Заходим в папку, куда ты загрузил файлы
+          cd jni/src
+          
+          # Компилируем
           $CLANG -shared -fPIC -static-libstdc++ \
             main.cpp \
             imgui.cpp \
@@ -31,6 +34,9 @@ jobs:
             imgui_impl_opengl3.cpp \
             -I. \
             -landroid -llog -lEGL -lGLESv3 -o vibecoded_loader
+          
+          # Возвращаем готовый бинарник в корень, чтобы GitHub его забрал
+          mv vibecoded_loader ../../vibecoded_loader
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
